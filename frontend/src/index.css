@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-card: #ffffff;
+    --border: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  .dark {
+    --bg-primary: #0a0b14;
+    --bg-secondary: #10121f;
+    --bg-card: #161828;
+    --border: #252843;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #475569;
+    --shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Inter", "Noto Sans Telugu", sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #4f55e7;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #6272f3;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm text-white
+           bg-gradient-to-r from-primary-600 to-primary-500
+           hover:from-primary-700 hover:to-primary-600
+           active:scale-95 transition-all duration-200
+           shadow-lg shadow-primary-600/30
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm
+           border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]
+           hover:bg-[var(--bg-secondary)] active:scale-95 transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm text-white
+           bg-gradient-to-r from-red-600 to-red-500
+           hover:from-red-700 hover:to-red-600
+           active:scale-95 transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl shadow-[var(--shadow)];
+  }
+
+  .card-hover {
+    @apply card hover:border-primary-500/50 hover:shadow-lg hover:shadow-primary-600/10
+           transition-all duration-300 cursor-pointer;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-[var(--border)]
+           bg-[var(--bg-secondary)] text-[var(--text-primary)]
+           placeholder:text-[var(--text-muted)]
+           focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500
+           transition-all duration-200 font-telugu text-base;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  .section-title {
+    @apply text-lg font-bold text-[var(--text-primary)] flex items-center gap-2;
+  }
+
+  .tab-btn {
+    @apply px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200
+           text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)];
+  }
+
+  .tab-btn-active {
+    @apply bg-primary-600 text-white shadow-lg shadow-primary-600/30;
+  }
+
+  .telugu-text {
+    font-family: "Noto Sans Telugu", "Inter", sans-serif;
+    line-height: 1.8;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent;
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent 25%, rgba(98, 114, 243, 0.1) 50%, transparent 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium
+           text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]
+           transition-all duration-200;
+  }
+
+  .sidebar-link-active {
+    @apply bg-primary-600/10 text-primary-400 border border-primary-600/20;
+  }
+
+  .stat-card {
+    @apply card p-5 flex items-center gap-4;
+  }
+
+  .highlight-tag {
+    @apply px-3 py-1.5 rounded-lg text-sm font-medium
+           bg-primary-600/10 text-primary-400 border border-primary-600/20
+           hover:bg-primary-600/20 transition-colors duration-200 cursor-default;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .font-telugu {
+    font-family: "Noto Sans Telugu", sans-serif;
+  }
+}
